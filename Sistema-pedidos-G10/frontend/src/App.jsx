@@ -1,38 +1,49 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext'; // Importe o hook de autenticação
 
-// Importe os componentes que representam cada página
-import Layout from './Layout'; // O layout principal que acabamos de criar
-import Dashboard from './pages/Dashboard'; // Supondo que você moveu Dashboard para /pages/Dashboard.jsx
-import Pedidos from './pages/Pedidos';     // Supondo que você moveu Pedidos para /pages/Pedidos.jsx
-import Clientes from './pages/Clientes';   // O novo componente de Clientes
+// Importe suas páginas
+import Layout from './Layout';
+import Dashboard from './pages/Dashboard';
+import Pedidos from './pages/Pedidos';
+import Clientes from './pages/Clientes';
 import Produtos from './pages/Produtos';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
-// Importe seu CSS principal
-import './index.css';
-import './output.css';
-
-
+// Componente "Segurança": Verifica se o usuário está logado
+const PrivateRoute = ({ children }) => {
+    const { user } = useAuth();
+    // Se não há usuário logado, redireciona para a página de login
+    return user ? children : <Navigate to="/login" />;
+};
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Todas as rotas abaixo usarão o componente Layout como base */}
-        <Route path="/" element={<Layout />}>
-          
-          {/* A rota "index" é a página padrão quando a URL for "/" */}
+        {/* Rota 1: A página de login é pública */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Rota 2: A estrutura principal da aplicação é PRIVADA */}
+        <Route 
+            path="/" 
+            element={
+                <PrivateRoute>
+                    <Layout />
+                </PrivateRoute>
+            }
+        >
+          {/* Essas rotas só são acessíveis se o usuário passar pela PrivateRoute acima */}
           <Route index element={<Dashboard />} /> 
-          
-          {/* As outras páginas */}
           <Route path="pedidos" element={<Pedidos />} />
           <Route path="clientes" element={<Clientes />} />
           <Route path="produtos" element={<Produtos />} />
-          
-          {/* Rota para "página não encontrada" (opcional) */}
-          <Route path="*" element={<h1>Página não encontrada</h1>} />
-
         </Route>
+        
+        {/* Rota para qualquer outro caminho não encontrado */}
+        <Route path="*" element={<h1>404 - Página Não Encontrada</h1>} />
       </Routes>
     </BrowserRouter>
   );

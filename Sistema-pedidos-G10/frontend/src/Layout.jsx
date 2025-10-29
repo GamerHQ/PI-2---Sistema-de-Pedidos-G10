@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
 import { LayoutDashboard, ShoppingCart, Users, Package, User, Settings, LogOut } from 'lucide-react';
+import ThemeToggle from './components/ThemeToggle';
 import './style.css';
 
 const NavItem = ({ to, icon: Icon, children }) => {
@@ -23,6 +25,7 @@ const NavItem = ({ to, icon: Icon, children }) => {
 };
 
 const Layout = () => {
+  const { user, logout } = useAuth();
   const [isUserMenuOpen, setUserMenuOpen] = useState(false);
   const location = useLocation();
   const userMenuRef = useRef(null);
@@ -42,9 +45,9 @@ const Layout = () => {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen relative">
       {/* NAVBAR NO TOPO */}
-      <nav className="top-navbar bg-blue-600">
+      <nav className="bg-blue-600 relative z-40">
         <div className="flex items-center justify-between px-4 py-2">
           {/* Logo à esquerda */}
           <div className="flex items-center">
@@ -77,34 +80,62 @@ const Layout = () => {
                   <User className="h-5 w-5 text-white" />
                 </div>
               </button>
-              
-              {/* Dropdown do Usuário */}
-              {isUserMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 z-50 w-48 text-base list-none bg-gray-700 divide-y divide-gray-600 rounded-lg shadow-lg border border-gray-600">
-                  <div className="px-4 py-3 border-b border-gray-600">
-                    <p className="text-sm font-medium text-white">Seu Nome</p>
-                    <p className="text-xs text-gray-400 truncate">seu.email@g10.com</p>
-                  </div>
-                  <ul className="py-1">
-                    <li>
-                      <a href="#" className="flex items-center px-4 py-2 text-sm text-gray-200 hover:bg-gray-600 hover:text-white">
-                        <Settings className="w-4 h-4 mr-2" />
-                        Configurações
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="flex items-center px-4 py-2 text-sm text-gray-200 hover:bg-gray-600 hover:text-white">
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Sair
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              )}
             </div>
           </div>
         </div>
       </nav>
+
+      {/* DROPDOWN ABSOLUTE POSITIONED - COMPLETELY SEPARATE */}
+      {isUserMenuOpen && (
+        <div 
+          ref={userMenuRef}
+          className="absolute right-4 top-16 z-50 w-48 bg-white rounded-lg shadow-xl border border-gray-200 overflow-hidden"
+          style={{ top: '4rem' }} // Adjust based on your navbar height
+        >
+          <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
+            <p className="text-sm font-medium text-gray-900">{user?.nome}</p>
+            <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+          </div>
+          <ul className="py-1">
+            <li>
+              <a href="#" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150">
+                <Settings className="w-4 h-4 mr-2" />
+                Configurações
+                  <div className="px-3 py-3 lg:px-5 lg:pl-3">
+                    <div className="flex items-center justify-between">
+                        {/* ... (botão hamburger e logo) ... */}
+
+                        {/* Menu do Usuário e Seletor de Tema */}
+                        <div className="flex items-center gap-4"> {/* Adicionado um gap */}
+                            
+                            {/* ADICIONE O BOTÃO AQUI */}
+                            <ThemeToggle />
+
+                            {/* Menu do Usuário */}
+                            <div className="relative" ref={userMenuRef}>
+                                {/* ... (seu menu de usuário) ... */}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <button 
+                    onClick={logout} 
+                    className="w-full text-left mt-2 text-sm text-slate-400 hover:text-white">
+              <a href="#" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150">
+                <LogOut className="w-4 h-4 mr-2" />
+                Sair
+              </a>
+              </button>
+            </li>
+          </ul>
+        </div>
+      )}
+
+      
 
       {/* CONTEÚDO PRINCIPAL */}
       <div className="flex-1 p-4 bg-gray-50">

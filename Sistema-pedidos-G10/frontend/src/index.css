@@ -1,185 +1,383 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  color-scheme: light;
-  color: #f3f3f3;
-  background-color: #ffffff;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-
-
-*{
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  box-sizing: border-box;
-  font-family: poppins, sans-serif;
-}
-
-a {
-  font-weight: 600;
-  color: #ffffff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-.sidebar{
-  position: absolute;
-  z-index: auto;
-  left: -60px;
-  color: white;
-  width: 60px;
-  height: 100vh;
-  background-color: #191a53;
-  overflow: hidden;
-  transition: .05s;
-}
-
-body {
-  position: absolute;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  place-items: center;
-  flex-direction: row;
-
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-  font-weight: 800;
-  margin-bottom: 0.2em;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #191a53;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    color-scheme: light dark;
   }
-  a:hover {
-    color: #747bff;
+
+  html {
+    @apply scroll-smooth font-sans;
   }
+
+  body {
+    @apply bg-white text-gray-900 antialiased transition-colors duration-200;
+  }
+
+  /* Tema escuro baseado na classe .dark */
+  body.dark {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  /* Tema escuro baseado em prefers-color-scheme */
+  @media (prefers-color-scheme: dark) {
+    body:not(.light) {
+      @apply bg-gray-900 text-gray-100;
+    }
+  }
+
+  /* Foco acessível - funciona em todos os temas */
+  :focus-visible {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-900;
+  }
+
+  /* Melhoria para usuários com preferência por contraste reduzido */
+  @media (prefers-contrast: reduced) {
+    :focus-visible {
+      @apply ring-4;
+    }
+  }
+
+  /* Estilos base para inputs */
+  input,
+  select,
+  textarea {
+    @apply transition-colors duration-200;
+  }
+
   button {
-    background-color: #f9f9f9;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2;
   }
 }
+
+@layer components {
+  /* Container para o seletor de tema */
+  .theme-toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full bg-gray-200 transition-colors duration-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600;
+  }
+
+  .theme-toggle[data-active="true"] {
+    @apply bg-blue-500 dark:bg-blue-600;
+  }
+
+  .theme-toggle-thumb {
+    @apply inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200;
+  }
+
+  .theme-toggle[data-active="true"] .theme-toggle-thumb {
+    @apply translate-x-6;
+  }
+
+  
+  .select-custom {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm transition-colors duration-200;
+    @apply focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    @apply dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100;
+    @apply disabled:bg-gray-100 disabled:text-gray-500 dark:disabled:bg-gray-700 dark:disabled:text-gray-400;
+  }
+
+  
+  .select-custom option {
+    @apply bg-white text-gray-900 py-2 dark:bg-gray-800 dark:text-gray-100;
+  }
+  
+  .select-custom:focus option:checked {
+    @apply bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100;
+  }
+    /* ========== ESTILOS PARA TABELAS ========== */
+  .table-custom {
+    @apply w-full border-collapse text-sm;
+  }
+
+  /* Container da tabela com scroll */
+  .table-container {
+    @apply overflow-hidden rounded-lg border border-gray-200 shadow-sm dark:border-gray-700;
+  }
+
+  /* Cabeçalho da tabela */
+  .table-header {
+    @apply bg-gray-50 dark:bg-gray-800;
+  }
+
+  .table-header-cell {
+    @apply px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400;
+  }
+
+  /* Linhas e células da tabela */
+  .table-body {
+    @apply divide-y divide-gray-200 bg-white dark:divide-gray-700 dark:bg-gray-900;
+  }
+
+  .table-row {
+    @apply transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-gray-800/50;
+  }
+
+  .table-cell {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100;
+  }
+
+  /* Variantes para tabelas */
+  .table-zebra .table-row:nth-child(even) {
+    @apply bg-gray-50/50 dark:bg-gray-800/30;
+  }
+
+  .table-bordered .table-cell {
+    @apply border border-gray-200 dark:border-gray-700;
+  }
+
+  .table-compact .table-cell {
+    @apply px-3 py-2;
+  }
+
+  .table-compact .table-header-cell {
+    @apply px-3 py-3;
+  }
+
+  /* Estados das células */
+  .table-cell-muted {
+    @apply text-gray-500 dark:text-gray-400;
+  }
+
+  .table-cell-emphasis {
+    @apply font-medium text-gray-900 dark:text-white;
+  }
+
+  .table-cell-success {
+    @apply text-green-600 dark:text-green-400;
+  }
+
+  .table-cell-warning {
+    @apply text-yellow-600 dark:text-yellow-400;
+  }
+
+  .table-cell-error {
+    @apply text-red-600 dark:text-red-400;
+  }
+
+  /* Footer da tabela */
+  .table-footer {
+    @apply bg-gray-50 px-6 py-3 dark:bg-gray-800;
+  }
+
+  /* Paginação */
+  .table-pagination {
+    @apply flex items-center justify-between px-6 py-3 border-t border-gray-200 dark:border-gray-700;
+  }
+
+  /* ========== COMPONENTES COMPLEMENTARES ========== */
+  /* Badges para status na tabela */
+  .table-badge {
+    @apply inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .table-badge-success {
+    @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300;
+  }
+
+  .table-badge-warning {
+    @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300;
+  }
+
+  .table-badge-error {
+    @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300;
+  }
+
+  .table-badge-info {
+    @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300;
+  }
+
+  /* Ações na tabela */
+  .table-actions {
+    @apply flex items-center justify-end space-x-2;
+  }
+
+  .table-action-btn {
+    @apply p-1.5 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 
+           dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800
+           transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500;
+  }
+
+  /* Loading state */
+  .table-loading {
+    @apply animate-pulse;
+  }
+
+  .table-loading-cell {
+    @apply bg-gray-200 dark:bg-gray-700 rounded h-4;
+  }
+
+  /* Empty state */
+  .table-empty {
+    @apply text-center py-12 text-gray-500 dark:text-gray-400;
+  }
+
+  /* ========== RESPONSIVIDADE ========== */
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+
+  /* Tabelas responsivas para mobile */
+  @media (max-width: 768px) {
+    .table-mobile-card {
+      @apply block;
+    }
+
+    .table-mobile-card .table-header {
+      @apply hidden;
+    }
+
+    .table-mobile-card .table-body {
+      @apply block space-y-4;
+    }
+
+    .table-mobile-card .table-row {
+      @apply block p-4 border border-gray-200 rounded-lg shadow-sm dark:border-gray-700;
+    }
+
+    .table-mobile-card .table-cell {
+      @apply block px-0 py-2 border-none before:content-[attr(data-label)] before:block before:text-xs before:font-medium before:text-gray-500 before:dark:text-gray-400;
+    }
+
+    .table-mobile-card .table-cell:not(:last-child) {
+      @apply border-b border-gray-100 dark:border-gray-800;
+    }
+  }
+}
+
+@layer utilities {
+  /* Utilidades para tabelas */
+  .table-fixed-layout {
+    @apply table-fixed;
+  }
+
+  .table-auto-layout {
+    @apply table-auto;
+  }
+
+  /* Alinhamento de texto */
+  .table-text-left {
+    @apply text-left;
+  }
+
+  .table-text-center {
+    @apply text-center;
+  }
+
+  .table-text-right {
+    @apply text-right;
+  }
+
+  /* Ordenação */
+  .table-sortable {
+    @apply cursor-pointer select-none hover:bg-gray-100 dark:hover:bg-gray-700;
+  }
+
+  .table-sort-arrow {
+    @apply ml-1 inline-block opacity-50;
+  }
+}
+  /* Utilidades para reduzir movimento */
+  .motion-reduce {
+    @apply transition-none;
+  }
+
+  /* High contrast mode */
+  @media (prefers-contrast: high) {
+    .high-contrast {
+      border-width: 2px;
+    }
+  }
+
+
+/* Acessibilidade - Preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Garante que elementos com transições ainda sejam visíveis */
+  .transition,
+  .transition-colors,
+  .transition-transform {
+    transition: none !important;
+  }
+  .table-row {
+    transition: none !important;
+  }
+}
+
+/* ESTILOS ESPECÍFICOS PARA SELECTS - Solução mais robusta */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+/* Tema escuro para ícone do select */
 @media (prefers-color-scheme: dark) {
-  :root {
-    color: #f3f3f3;
-    background-color: #121212;
-  }
-  a:hover {
-    color: #535bf2;
-  }
-  button {
-    background-color: #191919;
-  }
-}
-/* Estilos para a navbar no topo */
-.top-navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  height: 64px;
-}
-
-.top-navbar ul {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: 0 1rem;
-  gap: 1rem;
-}
-.top-navbar li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  padding: 0 1rem;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-.top-navbar li:hover {
-  background-color: rgba(0, 0, 0, 0.1);
-}
-
-.min-h-screen {
-  padding-top: 64px;
-}
-
-/* Estilos responsivos */
-@media (max-width: 768px) {
-  .top-navbar {
-    height: auto;
-    min-height: 64px;
-    color: white;
-  }
-  
-  .min-h-screen {
-    padding-top: 80px;
-  }
-  
-  /* Menu de navegação em mobile */
-  .top-navbar ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem;
-    
-  }
-  
-  .top-navbar li {
-    flex: 1;
-    min-width: 80px;
-    
-  }
-  
-  .top-navbar .flex-1 {
-    order: 3;
-    flex-basis: 100%;
-    margin-top: 0.5rem;
-    color: white;
+  select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
   }
 }
 
-/* Estilos para o campo de busca */
-.search-input {
-  position: relative;
+.dark select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
 }
-.search-input input {
-  width: 100%;
-  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1rem;
+
+/* Fallback para estilização de options - método mais agressivo */
+select option {
+  background-color: white !important;
+  color: #1f2937 !important;
+  padding: 0.5rem !important;
+}
+
+select:focus option:checked {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+/* Tema escuro para options */
+@media (prefers-color-scheme: dark) {
+  select option {
+    background-color: #1f2937 !important;
+    color: #f9fafb !important;
+  }
+
+  select:focus option:checked {
+    background-color: #3730a3 !important;
+    color: #e0e7ff !important;
+  }
+}
+
+.dark select option {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+.dark select:focus option:checked {
+  background-color: #3730a3 !important;
+  color: #e0e7ff !important;
+}
+
+/* Skip link para acessibilidade */
+.skip-link {
+  @apply absolute left-4 top-4 z-50 -translate-y-16 transform bg-blue-500 px-4 py-2 text-white transition-transform duration-200 focus:translate-y-0;
+}
+
+/* Melhorias para leitores de tela */
+.sr-only {
+  @apply absolute h-px w-px overflow-hidden whitespace-nowrap;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
 }
