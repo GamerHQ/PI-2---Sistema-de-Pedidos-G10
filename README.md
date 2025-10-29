@@ -214,7 +214,7 @@ Você precisará de **dois terminais abertos** para rodar o projeto completo.
 
 ### ⚠️ Primeiro Login (Administrador)
 
-Como o sistema agora requer aprovação do administrador:
+Como o sistema agora requer aprovação do administrador:(Lembrando que isso é uma sugestão e todas as senhas devem ser alteradas para maior segurança!)
 
 1.  Acesse `http://localhost:5173/register` e crie a sua conta de administrador.
 2.  **Acesse o banco de dados diretamente** (ex: usando phpMyAdmin, DBeaver, MySQL Workbench, etc.).
